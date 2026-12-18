@@ -1,0 +1,80 @@
+<% const f1 = (x) => Number(x).toFixed(1).replace('.', ','); %>
+<% const tepat = log.keterlambatan <= 1e-9; %>
+
+<div class="card card-rush text-center mb-4">
+  <div class="card-body">
+    <h1 class="h3"><%= tepat ? '🎉 Tepat waktu!' : '😬 Terlambat ' + f1(log.keterlambatan) + ' hari' %></h1>
+    <p class="text-muted mb-1">
+      <%= log.Player ? log.Player.nama : '-' %> · Level <%= log.level %>: <%= log.namaLevel %> · Mode <%= log.mode %><br>
+      Selesai <strong><%= f1(log.durasiSelesai) %></strong> hari · Deadline <%= log.deadline %> hari
+    </p>
+    <div class="display-5 my-2">
+      <% for (let i = 1; i <= 3; i++) { %><span class="<%= log.bintang >= i ? '' : 'bintang-mati' %>">⭐</span><% } %>
+    </div>
+    <div class="display-6 fw-bold <%= log.skor >= 0 ? 'text-success' : 'text-danger' %>">Skor <%= f1(log.skor) %></div>
+    <p class="text-muted small">
+      Hadiah <%= hadiah %> − crashing <%= log.biayaCrashing %> − konsultan <%= log.pakaiKonsultan * konsultan %> −
+      penalti <%= f1(log.keterlambatan * penalti) %> (juta rupiah)
+    </p>
+    <% if (log.kejadian && log.kejadian.length) { %>
+      <p>Kejadian: <%= log.kejadian.map(e => e.teks.split(' (')[0]).join(', ') %></p>
+    <% } %>
+    <p class="fw-semibold"><%= log.pelajaran %></p>
+
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <a class="btn btn-rush" href="/simulation/level/<%= log.level %>?player=<%= log.PlayerId %>&mode=<%= log.mode %>">🔁 Coba lagi</a>
+      <% if (levelBerikut) { %>
+        <a class="btn btn-success" href="/simulation/level/<%= levelBerikut %>?player=<%= log.PlayerId %>&mode=<%= log.mode %>">➡️ Level <%= levelBerikut %></a>
+      <% } %>
+      <a class="btn btn-outline-secondary" href="/players/<%= log.PlayerId %>/levels">🏠 Menu level</a>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card card-rush h-100"><div class="card-body">
+      <h2 class="h5">⚡ Rencana percepatan</h2>
+      <% if (rincian.length === 0) { %>
+        <p class="text-muted mb-0">Tanpa percepatan.</p>
+      <% } else { %>
+        <table class="table table-sm mb-0">
+          <thead><tr><th>Kegiatan</th><th>Hari</th><th>Biaya</th></tr></thead>
+          <tbody>
+            <% rincian.forEach(r => { %>
+              <tr><td><%= r.kode %> · <%= r.nama %></td><td><%= r.hari %></td><td><%= r.biaya %> jt</td></tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div></div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="card card-rush h-100"><div class="card-body">
+      <h2 class="h5">🕘 Riwayat terakhir pemain</h2>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr><th>Waktu</th><th>Level</th><th>Mode</th><th>Selesai</th><th>Skor</th><th>⭐</th><th></th></tr></thead>
+          <tbody>
+            <% riwayat.forEach(r => { %>
+              <tr class="<%= r.id === log.id ? 'table-warning' : '' %>">
+                <td><a href="/simulation/results/<%= r.id %>"><%= new Date(r.createdAt).toLocaleString('id-ID') %></a></td>
+                <td><%= r.level %></td>
+                <td><%= r.mode %></td>
+                <td><%= f1(r.durasiSelesai) %> h</td>
+                <td><%= f1(r.skor) %></td>
+                <td><%= r.bintang %></td>
+                <td>
+                  <form action="/simulation/logs/<%= r.id %>/delete" method="POST" onsubmit="return confirm('Hapus riwayat ini?')">
+                    <button class="btn btn-sm btn-outline-danger py-0" type="submit">✕</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div></div>
+  </div>
+</div>

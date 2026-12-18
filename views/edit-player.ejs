@@ -1,0 +1,15 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card card-rush">
+      <div class="card-body">
+        <h1 class="h4">✏️ Ubah Nama Pemain</h1>
+        <% if (galat) { %><div class="alert alert-danger"><%= galat %></div><% } %>
+        <form action="/players/<%= player.id %>/update" method="POST">
+          <input type="text" name="nama" class="form-control mb-3" value="<%= player.nama %>" maxlength="30" required>
+          <button class="btn btn-rush" type="submit">Simpan</button>
+          <a href="/" class="btn btn-outline-secondary">Batal</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

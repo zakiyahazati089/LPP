@@ -1,0 +1,72 @@
+<% if (pesan) { %><div class="alert alert-success"><%= pesan %></div><% } %>
+<% if (galat) { %><div class="alert alert-danger"><%= galat %></div><% } %>
+
+<section class="mb-4">
+  <h1 class="h2">Jadilah manajer proyek! 👷</h1>
+  <p class="text-muted mb-1">
+    Pilih kegiatan yang dipercepat (<em>crashing</em>) dengan dana terbatas, lalu lihat apakah proyek selesai sebelum tenggat.
+    Jalur kritis menentukan durasi proyek, jadi percepat kegiatan yang <strong class="text-danger">merah</strong>.
+    Kejutan seperti hujan atau material telat bisa datang kapan saja.
+  </p>
+</section>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card card-rush">
+      <div class="card-body">
+        <h2 class="h5">👥 Pemain</h2>
+
+        <form action="/players" method="POST" class="input-group mb-3">
+          <input type="text" name="nama" class="form-control" placeholder="Nama pemain baru" maxlength="30" required>
+          <button class="btn btn-rush" type="submit">+ Tambah</button>
+        </form>
+
+        <% if (players.length === 0) { %>
+          <p class="text-muted mb-0">Belum ada pemain. Tambahkan satu untuk mulai bermain.</p>
+        <% } else { %>
+          <ul class="list-group">
+            <% players.forEach(p => { %>
+              <li class="list-group-item d-flex flex-wrap align-items-center gap-2">
+                <span class="fw-semibold flex-grow-1"><%= p.nama %></span>
+                <a href="/players/<%= p.id %>/levels" class="btn btn-sm btn-success">▶ Main</a>
+                <a href="/players/<%= p.id %>/edit" class="btn btn-sm btn-outline-secondary">Ubah</a>
+                <form action="/players/<%= p.id %>/delete" method="POST" class="d-inline"
+                      onsubmit="return confirm('Hapus pemain beserta seluruh riwayatnya?')">
+                  <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
+                </form>
+              </li>
+            <% }) %>
+          </ul>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card card-rush">
+      <div class="card-body">
+        <h2 class="h5">🏆 Papan Skor</h2>
+        <% if (papan.length === 0) { %>
+          <p class="text-muted mb-0">Belum ada proyek yang selesai tepat waktu.</p>
+        <% } else { %>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead><tr><th>#</th><th>Pemain</th><th>Level</th><th>Skor</th><th>⭐</th></tr></thead>
+              <tbody>
+                <% papan.forEach((l, i) => { %>
+                  <tr>
+                    <td><%= i + 1 %></td>
+                    <td><%= l.Player ? l.Player.nama : '-' %></td>
+                    <td><%= l.level %> · <%= l.mode %></td>
+                    <td><%= l.skor.toFixed(1).replace('.', ',') %> jt</td>
+                    <td><%= '⭐'.repeat(l.bintang) %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>

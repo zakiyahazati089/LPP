@@ -1,0 +1,395 @@
+{
+  "kejadian": [
+    {
+      "kode": "E1",
+      "nama": "🌧️ Hujan deras!",
+      "delta": 2
+    },
+    {
+      "kode": "E2",
+      "nama": "📦 Material telat datang",
+      "delta": 2
+    },
+    {
+      "kode": "E3",
+      "nama": "🤒 Pekerja sakit",
+      "delta": 1.5
+    },
+    {
+      "kode": "E4",
+      "nama": "🔧 Alat rusak",
+      "delta": 3
+    },
+    {
+      "kode": "E5",
+      "nama": "💪 Tim lembur sukarela!",
+      "delta": -1.5
+    },
+    {
+      "kode": "E6",
+      "nama": "🌤️ Cuaca cerah",
+      "delta": -1
+    },
+    {
+      "kode": "E7",
+      "nama": "🎯 Supplier ngebut!",
+      "delta": -1
+    }
+  ],
+  "level": [
+    {
+      "id": 1,
+      "nama": "Pembangunan Ruko",
+      "emoji": "🏠",
+      "risiko": "rendah",
+      "deadline": 44,
+      "hadiah": 500,
+      "penalti": 15,
+      "dana": 40,
+      "peluangKejadian": 0.35,
+      "kegiatan": [
+        {
+          "kode": "A",
+          "nama": "Persiapan lahan",
+          "pred": [],
+          "a": 3,
+          "m": 4,
+          "b": 5,
+          "biayaCrash": 2,
+          "maksCrash": 1
+        },
+        {
+          "kode": "B",
+          "nama": "Pondasi",
+          "pred": [
+            "A"
+          ],
+          "a": 6,
+          "m": 8,
+          "b": 12,
+          "biayaCrash": 5,
+          "maksCrash": 3
+        },
+        {
+          "kode": "C",
+          "nama": "Struktur & dinding",
+          "pred": [
+            "B"
+          ],
+          "a": 10,
+          "m": 14,
+          "b": 20,
+          "biayaCrash": 8,
+          "maksCrash": 4
+        },
+        {
+          "kode": "D",
+          "nama": "Pasang atap",
+          "pred": [
+            "C"
+          ],
+          "a": 4,
+          "m": 5,
+          "b": 8,
+          "biayaCrash": 4,
+          "maksCrash": 2
+        },
+        {
+          "kode": "E",
+          "nama": "Instalasi listrik",
+          "pred": [
+            "C"
+          ],
+          "a": 5,
+          "m": 6,
+          "b": 9,
+          "biayaCrash": 3,
+          "maksCrash": 2
+        },
+        {
+          "kode": "F",
+          "nama": "Instalasi air",
+          "pred": [
+            "C"
+          ],
+          "a": 4,
+          "m": 5,
+          "b": 7,
+          "biayaCrash": 3,
+          "maksCrash": 2
+        },
+        {
+          "kode": "G",
+          "nama": "Plesteran",
+          "pred": [
+            "D",
+            "E",
+            "F"
+          ],
+          "a": 5,
+          "m": 7,
+          "b": 10,
+          "biayaCrash": 4,
+          "maksCrash": 3
+        },
+        {
+          "kode": "H",
+          "nama": "Pengecatan",
+          "pred": [
+            "G"
+          ],
+          "a": 3,
+          "m": 4,
+          "b": 6,
+          "biayaCrash": 2,
+          "maksCrash": 2
+        },
+        {
+          "kode": "I",
+          "nama": "Lantai & kusen",
+          "pred": [
+            "G"
+          ],
+          "a": 4,
+          "m": 6,
+          "b": 9,
+          "biayaCrash": 3,
+          "maksCrash": 2
+        },
+        {
+          "kode": "J",
+          "nama": "Finishing",
+          "pred": [
+            "H",
+            "I"
+          ],
+          "a": 2,
+          "m": 3,
+          "b": 4,
+          "biayaCrash": 2,
+          "maksCrash": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "nama": "Peluncuran Aplikasi",
+      "emoji": "📱",
+      "risiko": "sedang",
+      "deadline": 32,
+      "hadiah": 400,
+      "penalti": 12,
+      "dana": 30,
+      "peluangKejadian": 0.5,
+      "kegiatan": [
+        {
+          "kode": "A",
+          "nama": "Analisis kebutuhan",
+          "pred": [],
+          "a": 3,
+          "m": 5,
+          "b": 8,
+          "biayaCrash": 3,
+          "maksCrash": 2
+        },
+        {
+          "kode": "B",
+          "nama": "Desain UI/UX",
+          "pred": [
+            "A"
+          ],
+          "a": 4,
+          "m": 6,
+          "b": 9,
+          "biayaCrash": 4,
+          "maksCrash": 2
+        },
+        {
+          "kode": "C",
+          "nama": "Backend",
+          "pred": [
+            "A"
+          ],
+          "a": 8,
+          "m": 12,
+          "b": 18,
+          "biayaCrash": 6,
+          "maksCrash": 4
+        },
+        {
+          "kode": "D",
+          "nama": "Frontend",
+          "pred": [
+            "B"
+          ],
+          "a": 7,
+          "m": 10,
+          "b": 15,
+          "biayaCrash": 5,
+          "maksCrash": 3
+        },
+        {
+          "kode": "E",
+          "nama": "Integrasi API",
+          "pred": [
+            "C",
+            "D"
+          ],
+          "a": 3,
+          "m": 4,
+          "b": 7,
+          "biayaCrash": 4,
+          "maksCrash": 2
+        },
+        {
+          "kode": "F",
+          "nama": "Pengujian",
+          "pred": [
+            "E"
+          ],
+          "a": 4,
+          "m": 6,
+          "b": 10,
+          "biayaCrash": 3,
+          "maksCrash": 3
+        },
+        {
+          "kode": "G",
+          "nama": "Dokumentasi",
+          "pred": [
+            "E"
+          ],
+          "a": 3,
+          "m": 4,
+          "b": 6,
+          "biayaCrash": 2,
+          "maksCrash": 2
+        },
+        {
+          "kode": "H",
+          "nama": "Rilis",
+          "pred": [
+            "F",
+            "G"
+          ],
+          "a": 1,
+          "m": 2,
+          "b": 3,
+          "biayaCrash": 3,
+          "maksCrash": 1
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "nama": "Festival Musik",
+      "emoji": "🎸",
+      "risiko": "tinggi",
+      "deadline": 21,
+      "hadiah": 600,
+      "penalti": 25,
+      "dana": 30,
+      "peluangKejadian": 0.65,
+      "kegiatan": [
+        {
+          "kode": "A",
+          "nama": "Izin & lokasi",
+          "pred": [],
+          "a": 3,
+          "m": 5,
+          "b": 9,
+          "biayaCrash": 3,
+          "maksCrash": 2
+        },
+        {
+          "kode": "B",
+          "nama": "Booking artis",
+          "pred": [
+            "A"
+          ],
+          "a": 4,
+          "m": 6,
+          "b": 10,
+          "biayaCrash": 5,
+          "maksCrash": 3
+        },
+        {
+          "kode": "C",
+          "nama": "Panggung & suara",
+          "pred": [
+            "A"
+          ],
+          "a": 6,
+          "m": 9,
+          "b": 14,
+          "biayaCrash": 6,
+          "maksCrash": 3
+        },
+        {
+          "kode": "D",
+          "nama": "Promosi & tiket",
+          "pred": [
+            "B"
+          ],
+          "a": 7,
+          "m": 10,
+          "b": 16,
+          "biayaCrash": 4,
+          "maksCrash": 3
+        },
+        {
+          "kode": "E",
+          "nama": "Izin keamanan",
+          "pred": [
+            "A"
+          ],
+          "a": 3,
+          "m": 4,
+          "b": 6,
+          "biayaCrash": 2,
+          "maksCrash": 1
+        },
+        {
+          "kode": "F",
+          "nama": "Gladi resik",
+          "pred": [
+            "C",
+            "E"
+          ],
+          "a": 2,
+          "m": 3,
+          "b": 5,
+          "biayaCrash": 3,
+          "maksCrash": 2
+        },
+        {
+          "kode": "G",
+          "nama": "Setup venue",
+          "pred": [
+            "C",
+            "E"
+          ],
+          "a": 3,
+          "m": 4,
+          "b": 6,
+          "biayaCrash": 3,
+          "maksCrash": 2
+        },
+        {
+          "kode": "H",
+          "nama": "Hari-H",
+          "pred": [
+            "D",
+            "F",
+            "G"
+          ],
+          "a": 1,
+          "m": 2,
+          "b": 3,
+          "biayaCrash": 4,
+          "maksCrash": 1
+        }
+      ]
+    }
+  ]
+}

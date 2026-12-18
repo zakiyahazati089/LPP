@@ -1,0 +1,21 @@
+{
+  "name": "proyek-rush",
+  "version": "1.0.0",
+  "description": "Proyek Rush: simulasi percepatan proyek (crashing) berbasis CPM/PERT. Aplikasi web Node.js untuk Proyek Besar Mata Kuliah Logika Pemrograman.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test"
+  },
+  "keywords": ["cpm", "pert", "crashing", "simulasi", "express", "sequelize"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-ejs-layouts": "^2.5.1",
+    "sequelize": "^6.37.8",
+    "sqlite3": "^5.1.7"
+  }
+}

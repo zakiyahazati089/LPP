@@ -1,4 +1,3 @@
-
 # 🏗️ Proyek Rush: Simulasi Percepatan Proyek Berbasis CPM / PERT
 
 Aplikasi web berbasis Node.js untuk mensimulasikan **manajemen proyek**. Pemain berperan sebagai manajer proyek yang harus memilih kegiatan mana yang dipercepat (*crashing*) dengan dana terbatas agar proyek selesai sebelum tenggat. Perhitungan jaringan kerja memakai **CPM (Critical Path Method)** dan **PERT (Program Evaluation and Review Technique)**. Dibuat sebagai Proyek Besar Mata Kuliah Logika Pemrograman.

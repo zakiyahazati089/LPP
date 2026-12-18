@@ -1,0 +1,58 @@
+<div class="card card-rush mb-3">
+  <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h1 class="h4 mb-0"><%= proyek.emoji %> <%= proyek.nama %></h1>
+      <small class="text-muted">
+        Pemain: <strong><%= player.nama %></strong> · Mode <strong><%= mode %></strong> ·
+        Deadline <%= proyek.deadline %> hari · Hadiah <%= proyek.hadiah %> jt · Penalti <%= proyek.penalti %> jt/hari
+      </small>
+    </div>
+    <div>
+      <strong>💰 Dana percepatan:</strong> <span id="dana"></span>
+      <div class="meter" style="width:180px"><i id="danaBar" style="background:#16a34a"></i></div>
+    </div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-secondary btn-sm" id="snd" type="button">🔊</button>
+      <a href="/players/<%= player.id %>/levels" class="btn btn-secondary btn-sm">🏠 Menu</a>
+    </div>
+  </div>
+</div>
+
+<div class="card card-rush mb-3 p-1">
+  <canvas id="cv" width="900" height="400"></canvas>
+</div>
+
+<div class="card card-rush mb-3">
+  <div class="card-body">
+    <strong>🎯 Peluang tepat waktu: <span id="peluang">…</span></strong>
+    <span class="text-muted small" id="peluangRumus"></span>
+    <div class="meter"><i id="peluangBar"></i></div>
+    <p class="text-muted small mt-2 mb-0" id="tip"></p>
+  </div>
+</div>
+
+<div class="card card-rush mb-3">
+  <div class="card-body">
+    <div class="table-responsive"><div class="gantt" id="gantt"></div></div>
+    <p class="text-muted small mt-2">
+      🟥 kegiatan kritis (menentukan durasi) · 🟦 punya kelonggaran (slack). Tambahkan hari percepatan dengan tombol + / −.
+    </p>
+    <div class="d-flex flex-wrap gap-2 mt-2">
+      <button class="btn btn-warning" id="btnKonsultan" type="button">💡 Konsultan (−<%= data.biayaKonsultan %> jt skor)</button>
+      <button class="btn btn-secondary" id="btnReset" type="button">↺ Reset</button>
+      <button class="btn btn-success flex-grow-1 fs-5" id="btnJalan" type="button">▶ JALANKAN PROYEK!</button>
+      <button class="btn btn-secondary" id="btnLewati" type="button" hidden>⏩ Percepat animasi</button>
+      <a class="btn btn-primary" id="btnHasil" href="#" hidden>📊 Lihat hasil</a>
+    </div>
+  </div>
+</div>
+
+<details class="card card-rush mb-3">
+  <summary class="card-body fw-bold">🔬 Mode analis (CPM / PERT)</summary>
+  <div class="card-body pt-0 table-responsive" id="analis"></div>
+</details>
+
+<div id="toast"></div>
+
+<script id="data-sim" type="application/json"><%- JSON.stringify(data).replace(/</g, '\\u003c') %></script>
+<script src="/js/simulation.js"></script>
